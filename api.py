@@ -29,4 +29,4 @@ def route_plan(capacity:int=Query(50,ge=10,le=150),rush:bool=False,cost_per_km:f
 
 @app.get('/',response_class=HTMLResponse)
 def dashboard():
-    return (ROOT/'dashboard.html').read_text()
+    return (ROOT/'dashboard.html').read_text(encoding='utf-8')
