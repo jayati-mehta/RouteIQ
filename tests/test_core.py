@@ -44,3 +44,14 @@ class RouteTests(unittest.TestCase):
         p=c.get('/plan?capacity=30').json()
         self.assertEqual(len(p['orders']),60)
         self.assertLessEqual(p['optimized_km'],p['baseline_km']+1e-8)
+
+    def test_dashboard_contract(self):
+        response = TestClient(app).get('/')
+        self.assertIn('charset=utf-8', response.headers['content-type'].lower())
+        for element in ('distance-bars', 'cost-bars', 'vehicle', 'route-summary', 'manifest', 'metrics'):
+            self.assertIn(f'id="{element}"', response.text)
+        plan = TestClient(app).get('/plan?capacity=30&rush=true&cost_per_km=1.2').json()
+        self.assertTrue(plan['rush'])
+        for route in plan['optimized']:
+            self.assertLessEqual(route['units'], 30)
+            self.assertAlmostEqual(route['distance_cost'], route['distance_km'] * 1.2)
