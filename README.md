@@ -65,6 +65,10 @@ curl "http://localhost:8000/plan?capacity=50&rush=true&cost_per_km=0.70"
 | GET /metrics | ETA holdout metrics |
 | GET /plan | Feasible routes, demand clusters, manifest and estimated costs |
 
+## Explore the dashboard
+
+Change the capacity, cost per kilometer or traffic scenario, then choose Optimize routes. The distance and cost charts compare the proposed plan with the sequential baseline. Select a vehicle to see numbered delivery stops, the depot, load, estimated duration and distance cost without overlapping every route. The manifest lists all routes and the ETA chart compares mean absolute errors. Distances remain geographic estimates rather than road directions.
+
 ## How it works
 
 The Haversine formula estimates great circle distances. A deterministic greedy nearest neighbor procedure assigns orders to a vehicle until no remaining order fits. A 2 opt local search reverses subsequences to reduce route distance. The solver also improves the sequential baseline and keeps whichever feasible solution is shorter. KMeans uses locally projected east and north coordinates and produces geographic demand clusters in the API. The dashboard renders routes using a local geographic projection, not a street map. ETA uses distance, stops, traffic indicator and the interaction of distance and traffic.
@@ -88,6 +92,6 @@ docker build -t routeiq .
 docker run --rm -p 8000:8000 routeiq
 ```
 
-Seven local tests passed, including distance, route capacity and coverage, reproducibility, clustering, ETA and HTTP API validation. GitHub Actions reruns them automatically.
+Eight local tests passed, including distance, route capacity and coverage, reproducibility, clustering, ETA and HTTP API validation. GitHub Actions reruns them automatically.
 
 Developed as an AI assisted portfolio project. Review and understand the implementation before relying on it.
